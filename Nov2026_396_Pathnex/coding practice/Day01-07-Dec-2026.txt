@@ -1,0 +1,688 @@
+Microsoft Windows [Version 10.0.26300.9974]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\monuh>cd Downloads
+
+C:\Users\monuh\Downloads>ssh -i him.pem ec2-user@13.201.81.100
+ssh: connect to host 13.201.81.100 port 22: Connection timed out
+
+C:\Users\monuh\Downloads>ssh -i him.pem ec2-user@13.201.81.100
+The authenticity of host '13.201.81.100 (13.201.81.100)' can't be established.
+ED25519 key fingerprint is SHA256:FHkRQUpMl1LCf8/dKB40ybqYZnne+NxWACtL7NRTn+8.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '13.201.81.100' (ED25519) to the list of known hosts.
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+[ec2-user@ip-172-31-7-43 ~]$ mkdir himanshu
+[ec2-user@ip-172-31-7-43 ~]$ cd himanshu/
+[ec2-user@ip-172-31-7-43 himanshu]$ sudo useradd himanshu
+[ec2-user@ip-172-31-7-43 himanshu]$ sudo passwd himanshu
+Changing password for user himanshu.
+New password:
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password:
+passwd: all authentication tokens updated successfully.
+[ec2-user@ip-172-31-7-43 himanshu]$ sudo su -
+[root@ip-172-31-7-43 ~]# mkdir -p /home/himanshu/.ssh
+[root@ip-172-31-7-43 ~]# cp /home/ec2-user/.ssh/authorized_keys /home/himanshu/.ssh/
+[root@ip-172-31-7-43 ~]#
+[root@ip-172-31-7-43 ~]#
+[root@ip-172-31-7-43 ~]# ls -la /home/himanshu/.ssh/
+total 4
+drwxr-xr-x. 2 root     root      29 Dec  7 05:30 .
+drwx------. 3 himanshu himanshu  74 Dec  7 05:30 ..
+-rw-------. 1 root     root     385 Dec  7 05:30 authorized_keys
+[root@ip-172-31-7-43 ~]# su - h
+halt      himanshu
+[root@ip-172-31-7-43 ~]# su - himanshu
+[himanshu@ip-172-31-7-43 ~]$ ls -la /home/himanshu/.ssh/
+total 4
+drwxr-xr-x. 2 root     root      29 Dec  7 05:30 .
+drwx------. 3 himanshu himanshu  74 Dec  7 05:30 ..
+-rw-------. 1 root     root     385 Dec  7 05:30 authorized_keys
+[himanshu@ip-172-31-7-43 ~]$ chown -R himanshu:himanshu /home/himanshu/.ssh/
+chown: changing ownership of '/home/himanshu/.ssh/authorized_keys': Operation not permitted
+chown: changing ownership of '/home/himanshu/.ssh/': Operation not permitted
+[himanshu@ip-172-31-7-43 ~]$ exit
+logout
+[root@ip-172-31-7-43 ~]# chown -R himanshu:himanshu /home/himanshu/.
+./             ../            .bash_history  .bash_logout   .bash_profile  .bashrc        .ssh/
+[root@ip-172-31-7-43 ~]# chown -R himanshu:himanshu /home/himanshu/.ssh/
+[root@ip-172-31-7-43 ~]# ls
+[root@ip-172-31-7-43 ~]# ls -l /home/himanshu/.ssh/
+total 4
+-rw-------. 1 himanshu himanshu 385 Dec  7 05:30 authorized_keys
+[root@ip-172-31-7-43 ~]# cd /home/himanshu/
+[root@ip-172-31-7-43 himanshu]# ls
+[root@ip-172-31-7-43 himanshu]# ls -la
+total 16
+drwx------. 3 himanshu himanshu  95 Dec  7 05:33 .
+drwxr-xr-x. 4 root     root      38 Dec  7 05:25 ..
+-rw-------. 1 himanshu himanshu  81 Dec  7 05:33 .bash_history
+-rw-r--r--. 1 himanshu himanshu  18 Jan 28  2023 .bash_logout
+-rw-r--r--. 1 himanshu himanshu 141 Jan 28  2023 .bash_profile
+-rw-r--r--. 1 himanshu himanshu 492 Jan 28  2023 .bashrc
+drwxr-xr-x. 2 himanshu himanshu  29 Dec  7 05:30 .ssh
+[root@ip-172-31-7-43 himanshu]# ll
+total 0
+[root@ip-172-31-7-43 himanshu]# ll
+total 0
+[root@ip-172-31-7-43 himanshu]# la
+-bash: la: command not found
+[root@ip-172-31-7-43 himanshu]# ls -la
+total 16
+drwx------. 3 himanshu himanshu  95 Dec  7 05:33 .
+drwxr-xr-x. 4 root     root      38 Dec  7 05:25 ..
+-rw-------. 1 himanshu himanshu  81 Dec  7 05:33 .bash_history
+-rw-r--r--. 1 himanshu himanshu  18 Jan 28  2023 .bash_logout
+-rw-r--r--. 1 himanshu himanshu 141 Jan 28  2023 .bash_profile
+-rw-r--r--. 1 himanshu himanshu 492 Jan 28  2023 .bashrc
+drwxr-xr-x. 2 himanshu himanshu  29 Dec  7 05:30 .ssh
+[root@ip-172-31-7-43 himanshu]# chmod 700 .ssh/
+[root@ip-172-31-7-43 himanshu]# ls -la
+total 16
+drwx------. 3 himanshu himanshu  95 Dec  7 05:33 .
+drwxr-xr-x. 4 root     root      38 Dec  7 05:25 ..
+-rw-------. 1 himanshu himanshu  81 Dec  7 05:33 .bash_history
+-rw-r--r--. 1 himanshu himanshu  18 Jan 28  2023 .bash_logout
+-rw-r--r--. 1 himanshu himanshu 141 Jan 28  2023 .bash_profile
+-rw-r--r--. 1 himanshu himanshu 492 Jan 28  2023 .bashrc
+drwx------. 2 himanshu himanshu  29 Dec  7 05:30 .ssh
+[root@ip-172-31-7-43 himanshu]# cd .ssh/
+[root@ip-172-31-7-43 .ssh]# ll
+total 4
+-rw-------. 1 himanshu himanshu 385 Dec  7 05:30 authorized_keys
+[root@ip-172-31-7-43 .ssh]# cd ../..
+[root@ip-172-31-7-43 home]# ls
+ec2-user  himanshu
+[root@ip-172-31-7-43 home]# ls -la
+total 0
+drwxr-xr-x.  4 root     root      38 Dec  7 05:25 .
+dr-xr-xr-x. 18 root     root     237 Dec  3 22:25 ..
+drwx------.  4 ec2-user ec2-user  90 Dec  7 05:24 ec2-user
+drwx------.  3 himanshu himanshu  95 Dec  7 05:33 himanshu
+[root@ip-172-31-7-43 home]# exit
+logout
+[ec2-user@ip-172-31-7-43 himanshu]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh -i him.pem himanshu@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 05:32:29 2026
+[himanshu@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh -i him.pem ec2-user@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 05:24:44 2026 from 152.59.146.190
+[ec2-user@ip-172-31-7-43 ~]$ sudo vim /etc/ssh/ssh
+ssh_config                ssh_host_ecdsa_key        ssh_host_ed25519_key      sshd_config
+ssh_config.d/             ssh_host_ecdsa_key.pub    ssh_host_ed25519_key.pub  sshd_config.d/
+[ec2-user@ip-172-31-7-43 ~]$ sudo vim /etc/ssh/sshd_config
+ 133L, 3860B written
+[ec2-user@ip-172-31-7-43 ~]$ sudo sy
+sync                            systemd-creds                   systemd-id128                   systemd-run
+sysctl                          systemd-cryptenroll             systemd-inhibit                 systemd-socket-activate
+systemctl                       systemd-delta                   systemd-machine-id-setup        systemd-stdio-bridge
+systemd-analyze                 systemd-detect-virt             systemd-mount                   systemd-sysext
+systemd-ask-password            systemd-dissect                 systemd-notify                  systemd-sysusers
+systemd-cat                     systemd-escape                  systemd-path                    systemd-tmpfiles
+systemd-cgls                    systemd-firstboot               systemd-repart                  systemd-tty-ask-password-agent
+systemd-cgtop                   systemd-hwdb                    systemd-resolve                 systemd-umount
+[ec2-user@ip-172-31-7-43 ~]$ sudo sy
+sync                            systemd-creds                   systemd-id128                   systemd-run
+sysctl                          systemd-cryptenroll             systemd-inhibit                 systemd-socket-activate
+systemctl                       systemd-delta                   systemd-machine-id-setup        systemd-stdio-bridge
+systemd-analyze                 systemd-detect-virt             systemd-mount                   systemd-sysext
+systemd-ask-password            systemd-dissect                 systemd-notify                  systemd-sysusers
+systemd-cat                     systemd-escape                  systemd-path                    systemd-tmpfiles
+systemd-cgls                    systemd-firstboot               systemd-repart                  systemd-tty-ask-password-agent
+systemd-cgtop                   systemd-hwdb                    systemd-resolve                 systemd-umount
+[ec2-user@ip-172-31-7-43 ~]$ sudo systemctl re
+reboot             reenable           reload             reload-or-restart  rescue             reset-failed       restart            revert
+[ec2-user@ip-172-31-7-43 ~]$ sudo systemctl restart sshd
+sshd-keygen.target  sshd.service        sshd.socket
+[ec2-user@ip-172-31-7-43 ~]$ sudo systemctl restart sshd
+sshd-keygen.target  sshd.service        sshd.socket
+[ec2-user@ip-172-31-7-43 ~]$ sudo systemctl restart sshd
+sshd-keygen.target  sshd.service        sshd.socket
+[ec2-user@ip-172-31-7-43 ~]$ sudo systemctl restart sshd
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh himanshu@13.201.81.100
+himanshu@13.201.81.100's password:
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 05:38:21 2026 from 152.59.146.190
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>dir %USERPROFILE%\.ssh
+ Volume in drive C is Windows-SSD
+ Volume Serial Number is 0EF7-6BE5
+
+ Directory of C:\Users\monuh\.ssh
+
+07-12-2026  10:54    <DIR>          .
+06-11-2026  17:46    <DIR>          ..
+22-09-2026  07:07             1,678 him.pem
+04-12-2026  14:41               399 id_ed25519
+04-12-2026  14:41                91 id_ed25519.pub
+07-12-2026  10:54             4,042 known_hosts
+07-12-2026  10:54             3,866 known_hosts.old
+               5 File(s)         10,076 bytes
+               2 Dir(s)  109,133,291,520 bytes free
+
+C:\Users\monuh\Downloads>pwd
+'pwd' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\monuh\Downloads>whoami
+himanshu\monuh
+
+C:\Users\monuh\Downloads>dir
+ Volume in drive C is Windows-SSD
+ Volume Serial Number is 0EF7-6BE5
+
+ Directory of C:\Users\monuh\Downloads
+
+01-12-2026  13:53    <DIR>          .
+06-11-2026  17:46    <DIR>          ..
+01-12-2026  13:44           172,803 Aadhar fornt.jpeg
+06-11-2026  17:26           590,003 Aws Notes.pdf
+05-11-2026  11:39    <DIR>          Compressed
+05-11-2026  11:39    <DIR>          Documents
+22-09-2026  07:07             1,678 him.pem
+05-11-2026  11:38        12,164,608 idman643build18.exe
+11-11-2026  09:44         7,181,234 Kubernetes.pdf
+05-11-2026  11:39    <DIR>          Music
+05-11-2026  11:39    <DIR>          Programs
+13-10-2024  12:33       170,008,917 Rapidex-English-Speaking-Course-PDF-Updated-On-March-2020-By-Pustak-Mahal-Publication.pdf
+01-12-2026  13:53           155,890 Swati_Adhar.pdf
+01-12-2026  13:52           155,890 Swati_adhar2.pdf
+29-10-2026  08:48    <DIR>          Telegram Desktop
+05-11-2026  11:39    <DIR>          Video
+24-09-2026  20:54       232,905,008 VSCodeUserSetup-x64-1.139.0.exe
+01-12-2026  13:44           153,038 WhatsApp Image 2026-12-01 at 1.43.27 PM.jpeg
+              10 File(s)    423,489,069 bytes
+               8 Dir(s)  109,133,414,400 bytes free
+
+C:\Users\monuh\Downloads>cd ..
+
+C:\Users\monuh>dir
+ Volume in drive C is Windows-SSD
+ Volume Serial Number is 0EF7-6BE5
+
+ Directory of C:\Users\monuh
+
+06-11-2026  17:46    <DIR>          .
+11-02-2026  18:17    <DIR>          ..
+08-06-2024  21:51             6,579 -1.14-windows.xml
+26-11-2026  13:40    <DIR>          .copilot
+08-08-2023  22:23    <DIR>          .ms-ad
+15-02-2024  21:38               106 .node_repl_history
+07-12-2026  10:54    <DIR>          .ssh
+06-08-2023  07:38    <DIR>          .vscode
+24-09-2026  20:57    <DIR>          .vscode-shared
+06-01-2025  08:38    <DIR>          Contacts
+06-11-2026  17:46    <DIR>          CrossDevice
+06-08-2023  13:20    <DIR>          Documents
+01-12-2026  13:53    <DIR>          Downloads
+06-01-2025  08:38    <DIR>          Favorites
+06-01-2025  08:38    <DIR>          Links
+06-01-2025  08:38    <DIR>          Music
+06-01-2025  22:03    <DIR>          OneDrive
+06-01-2025  08:38    <DIR>          Saved Games
+06-01-2025  08:38    <DIR>          Searches
+16-08-2026  13:24    <DIR>          Videos
+               2 File(s)          6,685 bytes
+              18 Dir(s)  109,133,467,648 bytes free
+
+C:\Users\monuh>cd .ssh
+
+C:\Users\monuh\.ssh>ls
+'ls' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\monuh\.ssh>dir
+ Volume in drive C is Windows-SSD
+ Volume Serial Number is 0EF7-6BE5
+
+ Directory of C:\Users\monuh\.ssh
+
+07-12-2026  10:54    <DIR>          .
+06-11-2026  17:46    <DIR>          ..
+22-09-2026  07:07             1,678 him.pem
+04-12-2026  14:41               399 id_ed25519
+04-12-2026  14:41                91 id_ed25519.pub
+07-12-2026  10:54             4,042 known_hosts
+07-12-2026  10:54             3,866 known_hosts.old
+               5 File(s)         10,076 bytes
+               2 Dir(s)  109,133,402,112 bytes free
+
+C:\Users\monuh\.ssh>cd ..
+
+C:\Users\monuh>cd Downloads
+
+C:\Users\monuh\Downloads>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh ec2-user@13.201.81.100 "sudo tee -a /home/himanshu/.ssh/authorized_keys"
+The filename, directory name, or volume label syntax is incorrect.
+ec2-user@13.201.81.100's password:
+Permission denied, please try again.
+ec2-user@13.201.81.100's password:
+Permission denied, please try again.
+ec2-user@13.201.81.100's password:
+ec2-user@13.201.81.100: Permission denied (publickey,gssapi-keyex,gssapi-with-mic,password).
+
+ :\Users\monuh\Downloads>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh -i him.pem ec2-user@13.201.81.100 "sudo tee -a /home/himanshu/.ssh/authorized_keys"
+The filename, directory name, or volume label syntax is incorrect.
+
+C:\Users\monuh\Downloads>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh -i him.pem ec2-user@13.201.81.100 "sudo tee -a /home/himanshu/.ssh/authorized_keys"
+The filename, directory name, or volume label syntax is incorrect.
+
+C:\Users\monuh\Downloads>type "%USERPROFILE%\.ssh\id_ed25519.pub" | ssh -i him.pem ec2-user@13.201.81.100 "sudo tee -a /home/himanshu/.ssh/authorized_keys"
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOM2m4ijEyynG0qJO6LqqR0q+koNCm6lRuMVMlpudUoM himanshu
+
+C:\Users\monuh\Downloads>ssh himanshu@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 05:44:11 2026 from 152.59.146.190
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh himanshu@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 06:07:50 2026 from 152.59.146.190
+[himanshu@ip-172-31-7-43 ~]$ ll
+total 0
+[himanshu@ip-172-31-7-43 ~]$ ls -la
+total 16
+drwx------. 3 himanshu himanshu  95 Dec  7 05:33 .
+drwxr-xr-x. 4 root     root      38 Dec  7 05:25 ..
+-rw-------. 1 himanshu himanshu  81 Dec  7 05:33 .bash_history
+-rw-r--r--. 1 himanshu himanshu  18 Jan 28  2023 .bash_logout
+-rw-r--r--. 1 himanshu himanshu 141 Jan 28  2023 .bash_profile
+-rw-r--r--. 1 himanshu himanshu 492 Jan 28  2023 .bashrc
+drwx------. 2 himanshu himanshu  29 Dec  7 05:30 .ssh
+[himanshu@ip-172-31-7-43 ~]$ mkdir devops
+[himanshu@ip-172-31-7-43 ~]$ cat /etc/os-release
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+PLATFORM_ID="platform:al2023"
+PRETTY_NAME="Amazon Linux 2023.12.20261204"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2023"
+HOME_URL="https://aws.amazon.com/linux/amazon-linux-2023/"
+DOCUMENTATION_URL="https://docs.aws.amazon.com/linux/"
+SUPPORT_URL="https://aws.amazon.com/premiumsupport/"
+BUG_REPORT_URL="https://github.com/amazonlinux/amazon-linux-2023"
+VENDOR_NAME="AWS"
+VENDOR_URL="https://aws.amazon.com/"
+SUPPORT_END="2029-06-30"
+[himanshu@ip-172-31-7-43 ~]$ git --version
+-bash: git: command not found
+[himanshu@ip-172-31-7-43 ~]$ sudo dnf update -y
+
+We trust you have received the usual lecture from the local System
+Administrator. It usually boils down to these three things:
+
+    #1) Respect the privacy of others.
+    #2) Think before you type.
+    #3) With great power comes great responsibility.
+
+For security reasons, the password you type will not be visible.
+
+[sudo] password for himanshu:
+himanshu is not in the sudoers file.
+[himanshu@ip-172-31-7-43 ~]$ su -
+Password:
+su: Authentication failure
+[himanshu@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh -i him.pem ec2-user@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last failed login: Mon Dec  7 06:05:24 UTC 2026 from 152.59.146.190 on ssh:notty
+There were 2 failed login attempts since the last successful login.
+Last login: Mon Dec  7 05:40:15 2026 from 152.59.146.190
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$ su -
+Password:
+
+
+
+
+
+
+
+
+
+su: Authentication failure
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$
+[ec2-user@ip-172-31-7-43 ~]$ sudo su -
+Last login: Mon Dec  7 05:28:00 UTC 2026 on pts/1
+Last failed login: Mon Dec  7 06:14:02 UTC 2026 on pts/0
+There were 2 failed login attempts since the last successful login.
+[root@ip-172-31-7-43 ~]# usermod -aG wheel himanshu
+[root@ip-172-31-7-43 ~]# exit
+logout
+[ec2-user@ip-172-31-7-43 ~]$ exit
+logout
+Connection to 13.201.81.100 closed.
+
+C:\Users\monuh\Downloads>ssh himanshu@13.201.81.100
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Mon Dec  7 06:08:46 2026 from 152.59.146.190
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$ sudo dnf update -y
+[sudo] password for himanshu:
+Last metadata expiration check: 0:27:06 ago on Mon Dec  7 05:49:10 2026.
+Dependencies resolved.
+Nothing to do.
+Complete!
+[himanshu@ip-172-31-7-43 ~]$ sudo dnf install git -y
+Last metadata expiration check: 0:27:21 ago on Mon Dec  7 05:49:10 2026.
+Dependencies resolved.
+============================================================================================================================================================
+ Package                                Architecture                 Version                                        Repository                         Size
+============================================================================================================================================================
+Installing:
+ git                                    x86_64                       2.50.1-1.amzn2023.0.2                          amazonlinux                        50 k
+Installing dependencies:
+ git-core                               x86_64                       2.50.1-1.amzn2023.0.2                          amazonlinux                       4.9 M
+ git-core-doc                           noarch                       2.50.1-1.amzn2023.0.2                          amazonlinux                       2.8 M
+ perl-Error                             noarch                       1:0.17030-2.amzn2023.0.1                       amazonlinux                        42 k
+ perl-File-Find                         noarch                       1.37-477.amzn2023.0.11                         amazonlinux                        26 k
+ perl-Git                               noarch                       2.50.1-1.amzn2023.0.2                          amazonlinux                        38 k
+ perl-TermReadKey                       x86_64                       2.38-9.amzn2023.0.3                            amazonlinux                        36 k
+ perl-lib                               x86_64                       0.65-477.amzn2023.0.11                         amazonlinux                        15 k
+
+Transaction Summary
+============================================================================================================================================================
+Install  8 Packages
+
+Total download size: 8.0 M
+Installed size: 41 M
+Downloading Packages:
+(1/8): git-2.50.1-1.amzn2023.0.2.x86_64.rpm                                                                                 1.7 MB/s |  50 kB     00:00
+(2/8): git-core-doc-2.50.1-1.amzn2023.0.2.noarch.rpm                                                                         58 MB/s | 2.8 MB     00:00
+(3/8): perl-Error-0.17030-2.amzn2023.0.1.noarch.rpm                                                                         1.7 MB/s |  42 kB     00:00
+(4/8): git-core-2.50.1-1.amzn2023.0.2.x86_64.rpm                                                                             47 MB/s | 4.9 MB     00:00
+(5/8): perl-File-Find-1.37-477.amzn2023.0.11.noarch.rpm                                                                     421 kB/s |  26 kB     00:00
+(6/8): perl-Git-2.50.1-1.amzn2023.0.2.noarch.rpm                                                                            609 kB/s |  38 kB     00:00
+(7/8): perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64.rpm                                                                      1.3 MB/s |  36 kB     00:00
+(8/8): perl-lib-0.65-477.amzn2023.0.11.x86_64.rpm                                                                           521 kB/s |  15 kB     00:00
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                                        40 MB/s | 8.0 MB     00:00
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                                    1/1
+  Installing       : git-core-2.50.1-1.amzn2023.0.2.x86_64                                                                                              1/8
+  Installing       : git-core-doc-2.50.1-1.amzn2023.0.2.noarch                                                                                          2/8
+  Installing       : perl-lib-0.65-477.amzn2023.0.11.x86_64                                                                                             3/8
+  Installing       : perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64                                                                                        4/8
+  Installing       : perl-File-Find-1.37-477.amzn2023.0.11.noarch                                                                                       5/8
+  Installing       : perl-Error-1:0.17030-2.amzn2023.0.1.noarch                                                                                         6/8
+  Installing       : perl-Git-2.50.1-1.amzn2023.0.2.noarch                                                                                              7/8
+  Installing       : git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                   8/8
+  Running scriptlet: git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                   8/8
+  Verifying        : git-2.50.1-1.amzn2023.0.2.x86_64                                                                                                   1/8
+  Verifying        : git-core-2.50.1-1.amzn2023.0.2.x86_64                                                                                              2/8
+  Verifying        : git-core-doc-2.50.1-1.amzn2023.0.2.noarch                                                                                          3/8
+  Verifying        : perl-Error-1:0.17030-2.amzn2023.0.1.noarch                                                                                         4/8
+  Verifying        : perl-File-Find-1.37-477.amzn2023.0.11.noarch                                                                                       5/8
+  Verifying        : perl-Git-2.50.1-1.amzn2023.0.2.noarch                                                                                              6/8
+  Verifying        : perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64                                                                                        7/8
+  Verifying        : perl-lib-0.65-477.amzn2023.0.11.x86_64                                                                                             8/8
+
+Installed:
+  git-2.50.1-1.amzn2023.0.2.x86_64                    git-core-2.50.1-1.amzn2023.0.2.x86_64                git-core-doc-2.50.1-1.amzn2023.0.2.noarch
+  perl-Error-1:0.17030-2.amzn2023.0.1.noarch          perl-File-Find-1.37-477.amzn2023.0.11.noarch         perl-Git-2.50.1-1.amzn2023.0.2.noarch
+  perl-TermReadKey-2.38-9.amzn2023.0.3.x86_64         perl-lib-0.65-477.amzn2023.0.11.x86_64
+
+Complete!
+[himanshu@ip-172-31-7-43 ~]$ git --version
+git version 2.50.1
+[himanshu@ip-172-31-7-43 ~]$ git config --global user.name "Himanshu"
+[himanshu@ip-172-31-7-43 ~]$ git config --global user.email "himanshu@devops.com"
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$ git config --global init.defaultBranch main
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$
+[himanshu@ip-172-31-7-43 ~]$ git branch
+fatal: not a git repository (or any of the parent directories): .git
+[himanshu@ip-172-31-7-43 ~]$ git config --list
+user.name=Himanshu
+user.email=himanshu@devops.com
+init.defaultbranch=main
+[himanshu@ip-172-31-7-43 ~]$ ls
+devops
+[himanshu@ip-172-31-7-43 ~]$ cd devops/
+[himanshu@ip-172-31-7-43 devops]$ mkdir "git"
+[himanshu@ip-172-31-7-43 devops]$ cd git
+[himanshu@ip-172-31-7-43 git]$ git init
+Initialized empty Git repository in /home/himanshu/devops/git/.git/
+[himanshu@ip-172-31-7-43 git]$ cd ..
+[himanshu@ip-172-31-7-43 devops]$ git init
+Initialized empty Git repository in /home/himanshu/devops/.git/
+[himanshu@ip-172-31-7-43 devops]$ ls -l
+total 0
+drwxr-xr-x. 3 himanshu himanshu 18 Dec  7 06:20 git
+[himanshu@ip-172-31-7-43 devops]$ ls -la
+total 0
+drwxr-xr-x. 4 himanshu himanshu  29 Dec  7 06:21 .
+drwx------. 4 himanshu himanshu 143 Dec  7 06:19 ..
+drwxr-xr-x. 6 himanshu himanshu 103 Dec  7 06:21 .git
+drwxr-xr-x. 3 himanshu himanshu  18 Dec  7 06:20 git
+[himanshu@ip-172-31-7-43 devops]$ rm -r git
+[himanshu@ip-172-31-7-43 devops]$ ls -la
+total 0
+drwxr-xr-x. 3 himanshu himanshu  18 Dec  7 06:21 .
+drwx------. 4 himanshu himanshu 143 Dec  7 06:19 ..
+drwxr-xr-x. 6 himanshu himanshu 103 Dec  7 06:21 .git
+[himanshu@ip-172-31-7-43 devops]$ ll
+total 0
+[himanshu@ip-172-31-7-43 devops]$ git status
+On branch main
+
+No commits yet
+
+nothing to commit (create/copy files and use "git add" to track)
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$ mkdir Nov2026_396_Pathnex
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$
+[himanshu@ip-172-31-7-43 devops]$ cd Nov2026_396_Pathnex/
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ mkdir timings 'coding practice'
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ ls -la
+total 0
+drwxr-xr-x. 4 himanshu himanshu 44 Dec  7 06:26  .
+drwxr-xr-x. 4 himanshu himanshu 45 Dec  7 06:25  ..
+drwxr-xr-x. 2 himanshu himanshu  6 Dec  7 06:26 'coding practice'
+drwxr-xr-x. 2 himanshu himanshu  6 Dec  7 06:26  timings
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ vim timings/Day01-07-Dec-2026
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ cat timings/
+cat: timings/: Is a directory
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ cat timings/d
+cat: timings/d: No such file or directory
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ cat timings/Day01-07-Dec-2026
+# What i did today
+
+# 2 hrs - Practice Linux
+# 1 hrs - Practice git
+# 1 hrs - English speaking/watching blogs
+# 2 hrs - revised notes
+
+
+
+
+## Tomorrow's Task
+# 2 hrs - Practice Linux
+# 1 hrs - Practice git
+# 1 hrs - English speaking/watching blogs
+# 2 hrs - revise AWS notes
+
+
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ tree
+-bash: tree: command not found
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ sudo dnf install tree -y
+[sudo] password for himanshu:
+Last metadata expiration check: 0:46:30 ago on Mon Dec  7 05:49:10 2026.
+Dependencies resolved.
+============================================================================================================================================================
+ Package                        Architecture                     Version                                        Repository                             Size
+============================================================================================================================================================
+Installing:
+ tree                           x86_64                           1.8.0-6.amzn2023.0.2                           amazonlinux                            56 k
+
+Transaction Summary
+============================================================================================================================================================
+Install  1 Package
+
+Total download size: 56 k
+Installed size: 113 k
+Downloading Packages:
+tree-1.8.0-6.amzn2023.0.2.x86_64.rpm                                                                                        1.8 MB/s |  56 kB     00:00
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+Total                                                                                                                       697 kB/s |  56 kB     00:00
+Running transaction check
+Transaction check succeeded.
+Running transaction test
+Transaction test succeeded.
+Running transaction
+  Preparing        :                                                                                                                                    1/1
+  Installing       : tree-1.8.0-6.amzn2023.0.2.x86_64                                                                                                   1/1
+  Running scriptlet: tree-1.8.0-6.amzn2023.0.2.x86_64                                                                                                   1/1
+  Verifying        : tree-1.8.0-6.amzn2023.0.2.x86_64                                                                                                   1/1
+
+Installed:
+  tree-1.8.0-6.amzn2023.0.2.x86_64
+
+Complete!
+[himanshu@ip-172-31-7-43 Nov2026_396_Pathnex]$ tree
+.
+├── coding practice
+└── timings
+    └── Day01-07-Dec-2026
+
+2 directories, 1 file
