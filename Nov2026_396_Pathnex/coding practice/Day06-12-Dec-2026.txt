@@ -9,7 +9,7 @@
   tasks:
     -name: Install Docker
      yum:
-        name: Docker
+name: Docker
         state: present
     - name: Start Docker
       services:
